@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landscape Creations, L.L.C. — Marshall, Texas</title>
+  <meta name="description" content="Full-service residential and commercial landscaping, digital landscape sketching, flagstone, and gravel materials in Marshall, Texas. Owned by James Koopman.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #ffffff;
+      --stone-wash: #eef1ed;
+      --pine: #163020;
+      --pine-hover: #0e2115;
+      --moss: #3b6b4c;
+      --slate: #2d332f;
+      --muted: #5a645d;
+      --line: #e2e7e1;
+      --danger: #991b1b;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(22, 48, 32, 0.05), 0 4px 12px rgba(22, 48, 32, 0.04);
+      --shadow-modal: 0 24px 64px rgba(15, 34, 22, 0.22), 0 4px 16px rgba(15, 34, 22, 0.08);
+      --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --t-fast: 160ms;
+      --t-med: 240ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--slate);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--pine); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--pine); color: #fff; padding: 10px 16px; font-size: 0.9rem;
+    }
+    .skip-link:focus { left: 12px; top: 12px; z-index: 200; }
+
+    /* Subtle Preview Bar */
+    .preview-strip {
+      background: var(--pine);
+      color: #dbe4dd;
+      font-size: 0.84rem;
+      padding: 9px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .preview-strip strong { color: #ffffff; font-weight: 600; }
+    .preview-strip button {
+      background: #ffffff;
+      color: var(--pine);
+      border: 1px solid #ffffff;
+      padding: 6px 14px;
+      border-radius: var(--r-sm);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    .preview-strip button:hover { background: var(--stone-wash); }
+    .preview-strip button:active { transform: translateY(1px); }
+
+    .wrap { max-width: 1140px; width: 100%; margin: 0 auto; padding: 0 28px; }
+
+    /* Header & Tab Navigation */
+    header.site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--canvas);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 500;
+      color: var(--pine);
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      background: none;
+      border: none;
+      padding: 12px 0;
+      cursor: pointer;
+    }
+    nav.primary-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 500;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--t-fast) var(--ease), border-color var(--t-med) var(--ease);
+    }
+    .nav-tab:hover { color: var(--pine); }
+    .nav-tab.active {
+      color: var(--pine);
+      font-weight: 600;
+      border-bottom-color: var(--pine);
+    }
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .phone-link {
+      font-weight: 600;
+      color: var(--pine);
+      padding: 8px 15px;
+      border: 1px solid var(--pine);
+      border-radius: var(--r-sm);
+      font-size: 0.88rem;
+      white-space: nowrap;
+      transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    }
+    .phone-link:hover { background: var(--pine); color: #fff; text-decoration: none; }
+
+    /* Seasonal Notice */
+    .notice-bar {
+      background: var(--stone-wash);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+      font-size: 0.9rem;
+      color: var(--pine);
+    }
+    .notice-bar.hidden { display: none; }
+
+    /* Tab Panels */
+    main { flex: 1; }
+    .tab-panel { display: none; padding: 56px 0 76px; }
+    .tab-panel.active {
+      display: block;
+      animation: panelIn var(--t-med) var(--ease) both;
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-block;
+      background: var(--pine);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--pine);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    .btn-primary:hover { background: var(--pine-hover); text-decoration: none; }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--canvas);
+      color: var(--pine);
+      padding: 12px 20px;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    .btn-secondary:hover { border-color: #b7c4b8; background: var(--stone-wash); text-decoration: none; }
+    .btn-secondary:active { transform: translateY(1px); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 7px 11px;
+      border-radius: var(--r-sm);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    }
+    .btn-danger:hover { background: #fef2f2; border-color: #f87171; }
+
+    /* Home View */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--pine);
+      margin: 0 0 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero-copy p.lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 52ch;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-meta {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hero-meta strong { display: block; color: var(--slate); font-weight: 600; margin-bottom: 2px; }
+    .hero-figure {
+      margin: 0;
+      background: var(--stone-wash);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .hero-figure figcaption {
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    .home-highlights {
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .home-highlights h2 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--pine);
+      margin: 0 0 8px;
+    }
+    .home-highlights p { margin: 0 0 12px; font-size: 0.93rem; color: var(--muted); }
+    .text-link {
+      background: none; border: none; padding: 0; font-family: inherit;
+      font-size: 0.9rem; font-weight: 600; color: var(--moss); cursor: pointer;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+
+    /* Section Header inside Tabs */
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .panel-head h1, .panel-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      font-weight: 500;
+      color: var(--pine);
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+    .panel-head p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+    /* Filter Bar */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--slate);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    }
+    .filter-btn:hover { border-color: var(--pine); }
+    .filter-btn.active { background: var(--pine); border-color: var(--pine); color: #ffffff; }
+
+    /* Projects Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 28px;
+    }
+    .project-item {
+      grid-column: span 6;
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--t-fast) var(--ease);
+    }
+    .project-item:hover { border-color: #c2cdc2; }
+    .project-item.featured { grid-column: span 12; display: grid; grid-template-columns: 1.35fr 1fr; }
+    .project-item img {
+      width: 100%; height: 100%; min-height: 260px; max-height: 360px;
+      object-fit: cover; background: var(--stone-wash);
+    }
+    .project-item.featured img { max-height: 430px; }
+    .project-body { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+    .project-cat { font-size: 0.82rem; color: var(--moss); font-weight: 600; margin-bottom: 6px; }
+    .project-body h3 {
+      font-family: var(--font-display); font-size: 1.35rem; font-weight: 500;
+      color: var(--pine); margin: 0 0 10px; line-height: 1.25;
+    }
+    .project-body p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* Process Tab */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .process-step {
+      padding: 26px;
+      background: var(--stone-wash);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+    }
+    .step-num {
+      font-family: var(--font-display); font-size: 1.6rem; color: var(--moss); margin-bottom: 8px;
+    }
+    .process-step h3 {
+      font-family: var(--font-display); font-size: 1.25rem; font-weight: 500;
+      color: var(--pine); margin: 0 0 8px;
+    }
+    .process-step p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+    .sketch-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    /* Materials Tab */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .material-row {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .material-row img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--stone-wash); }
+    .material-info { padding: 20px 22px; }
+    .material-info h3 {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 500;
+      color: var(--pine); margin: 0 0 8px;
+    }
+    .material-info p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+
+    /* Contact Tab */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .contact-details dl { margin: 20px 0 0; }
+    .contact-details dt { font-size: 0.84rem; color: var(--muted); margin-top: 16px; }
+    .contact-details dd { margin: 2px 0 0; font-size: 1.05rem; font-weight: 500; color: var(--pine); }
+    .contact-form {
+      background: var(--stone-wash);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 28px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.87rem; font-weight: 600; color: var(--pine); margin-bottom: 6px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 13px; border: 1px solid #cbd3c9;
+      border-radius: var(--r-sm); background: #ffffff; color: var(--slate);
+      font-family: inherit; font-size: 0.94rem;
+      transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--moss);
+      box-shadow: 0 0 0 3px rgba(59, 107, 76, 0.14);
+      outline: none;
+    }
+    .field textarea { min-height: 96px; resize: vertical; }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 36px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+
+    /* Full Visual Owner Studio Modal */
+    .studio-overlay {
+      position: fixed; inset: 0; background: rgba(16, 36, 24, 0.44);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; z-index: 300;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity var(--t-med) var(--ease), visibility var(--t-med) var(--ease);
+    }
+    .studio-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .studio-modal {
+      width: 100%; max-width: 960px; height: min(680px, 86vh);
+      background: #ffffff; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-modal);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: translateY(10px) scale(0.985);
+      transition: transform var(--t-med) var(--ease);
+    }
+    .studio-overlay.open .studio-modal { transform: translateY(0) scale(1); }
+    .studio-topbar {
+      background: var(--pine); color: #ffffff;
+      padding: 18px 24px; flex-shrink: 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .studio-topbar h2 {
+      font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; margin: 0;
+    }
+    .studio-topbar span { font-size: 0.84rem; color: #cbd8ce; margin-left: 10px; }
+    .studio-close {
+      background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 14px; border-radius: var(--r-sm); cursor: pointer; font-family: inherit; font-size: 0.85rem;
+      transition: background var(--t-fast) var(--ease);
+    }
+    .studio-close:hover { background: rgba(255,255,255,0.2); }
+    .studio-tabs {
+      display: flex; border-bottom: 1px solid var(--line); background: #f6f8f5;
+      padding: 0 20px; gap: 6px; flex-wrap: wrap; flex-shrink: 0;
+    }
+    .studio-tab {
+      background: none; border: none; border-bottom: 2px solid transparent;
+      padding: 13px 16px; font-family: inherit; font-size: 0.88rem; font-weight: 500;
+      color: var(--muted); cursor: pointer;
+      transition: color var(--t-fast) var(--ease), border-color var(--t-med) var(--ease);
+    }
+    .studio-tab:hover { color: var(--pine); }
+    .studio-tab.active { color: var(--pine); font-weight: 600; border-bottom-color: var(--pine); }
+    .studio-body { padding: 24px; overflow-y: auto; flex: 1; }
+    .studio-pane { display: none; }
+    .studio-pane.active {
+      display: block;
+      animation: panelIn var(--t-fast) var(--ease) both;
+    }
+    .studio-split {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start;
+    }
+    .studio-form-box {
+      background: #f6f8f5; border: 1px solid var(--line);
+      border-radius: var(--r-md); padding: 22px;
+    }
+    .studio-form-box h3 {
+      font-family: var(--font-display); font-size: 1.2rem; color: var(--pine); margin: 0 0 14px;
+    }
+    .dropzone {
+      border: 1.5px dashed #9eb0a2; background: #ffffff; padding: 16px;
+      text-align: center; border-radius: var(--r-sm); cursor: pointer; font-size: 0.86rem; color: var(--muted);
+      transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+    }
+    .dropzone:hover { border-color: var(--pine); color: var(--pine); background: #fafcfa; }
+    .preview-thumb {
+      width: 100%; height: 140px; object-fit: cover; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: var(--r-sm); display: none;
+    }
+    .preview-thumb.visible { display: block; animation: panelIn var(--t-fast) var(--ease) both; }
+    .studio-card-list { display: flex; flex-direction: column; gap: 12px; }
+    .studio-item-card {
+      display: grid; grid-template-columns: 88px 1fr auto; gap: 14px; align-items: center;
+      border: 1px solid var(--line); border-radius: var(--r-md); padding: 11px 13px; background: #ffffff;
+      transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+    }
+    .studio-item-card:hover { border-color: #b8c6b9; box-shadow: var(--shadow-sm); }
+    .studio-item-card img {
+      width: 88px; height: 66px; object-fit: cover; background: var(--stone-wash);
+      border: 1px solid var(--line); border-radius: var(--r-sm);
+    }
+    .studio-item-meta strong { display: block; font-size: 0.92rem; color: var(--pine); }
+    .studio-item-meta small { color: var(--muted); font-size: 0.82rem; }
+    .studio-item-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .toast {
+      margin-top: 12px; padding: 10px 14px; background: var(--stone-wash);
+      border-left: 3px solid var(--moss); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      font-size: 0.86rem; color: var(--pine); display: none;
+    }
+    .toast.show { display: block; animation: panelIn var(--t-fast) var(--ease) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .contact-grid, .project-item.featured, .studio-split { grid-template-columns: 1fr; gap: 28px; }
+      .project-item { grid-column: span 12; }
+      .process-steps, .home-highlights { grid-template-columns: 1fr; }
+      .studio-item-card { grid-template-columns: 64px 1fr; }
+      .studio-item-actions { grid-column: span 2; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="preview-strip">
+    <span><strong>Preview concept</strong> for Landscape Creations, L.L.C. (Marshall, TX) — built-in Owner Studio lets you manage projects, photos, and materials yourself.</span>
+    <button type="button" id="open-studio-top">Open Owner Studio</button>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <button type="button" class="brand" data-go-tab="home" id="brand-title">Landscape Creations, L.L.C.</button>
+      <nav class="primary-tabs" role="tablist" aria-label="Site sections">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="home">Home</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="portfolio">Portfolio</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="process">The Design Process</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="materials">Materials</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="contact">Contact</button>
+      </nav>
+      <div class="header-cta">
+        <a class="phone-link" id="header-phone" href="tel:+19034722707">(903) 472-2707</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice-bar" id="notice-bar">
+    <div class="wrap" id="notice-text"></div>
+  </div>
+
+  <main id="main-content">
+    <!-- TAB 1: HOME -->
+    <section class="tab-panel active" id="panel-home" role="tabpanel">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-headline"></h1>
+            <p class="lead" id="hero-lead"></p>
+            <div class="hero-actions">
+              <button type="button" class="btn-primary" data-go-tab="contact">Request a consultation</button>
+              <button type="button" class="btn-secondary" data-go-tab="portfolio">Explore portfolio</button>
+            </div>
+            <div class="hero-meta">
+              <div>
+                <strong>Location</strong>
+                <span id="home-address"></span>
+              </div>
+              <div>
+                <strong>Direct phone</strong>
+                <a id="home-phone" href="tel:+19034722707">(903) 472-2707</a>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <img id="hero-img" src="" alt="Featured residential landscape project by Landscape Creations">
+            <figcaption id="hero-caption"></figcaption>
+          </figure>
+        </div>
+
+        <div class="home-highlights">
+          <div>
+            <h2>Portfolio</h2>
+            <p>Browse residential and commercial installations completed across Marshall and surrounding East Texas properties.</p>
+            <button type="button" class="text-link" data-go-tab="portfolio">Open Portfolio</button>
+          </div>
+          <div>
+            <h2>Digital landscape sketching</h2>
+            <p>Review clear digital design sketches during consultation so walkways, beds, and plantings are agreed on before digging.</p>
+            <button type="button" class="text-link" data-go-tab="process">See The Design Process</button>
+          </div>
+          <div>
+            <h2>Stone and gravel materials</h2>
+            <p>Compare frequently selected flagstone and aggregate finishes to plan low-maintenance outdoor spaces.</p>
+            <button type="button" class="text-link" data-go-tab="materials">Browse Materials</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PORTFOLIO -->
+    <section class="tab-panel" id="panel-portfolio" role="tabpanel">
+      <div class="wrap">
+        <div class="panel-head">
+          <div>
+            <h2>Portfolio</h2>
+            <p>Residential and commercial landscape installations, early-stage digital sketches, and property transformations.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="Portfolio">Completed Work</button>
+            <button type="button" class="filter-btn" data-filter="Digital Sketch">Digital Sketches</button>
+            <button type="button" class="filter-btn" data-filter="Before & After">Before &amp; After</button>
+          </div>
+        </div>
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: THE DESIGN PROCESS -->
+    <section class="tab-panel" id="panel-process" role="tabpanel">
+      <div class="wrap">
+        <div class="panel-head">
+          <div>
+            <h2>The Design Process</h2>
+            <p>Digital sketching helps homeowners and commercial property managers make confident layout decisions with clear documents before installation starts.</p>
+          </div>
+          <button type="button" class="btn-primary" data-go-tab="contact">Start a consultation</button>
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="step-num">1</div>
+            <h3>On-site walkthrough</h3>
+            <p>We meet on your property in Marshall or East Texas to review grading, drainage, sun exposure, and your goals for the yard or frontage.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">2</div>
+            <h3>Digital landscape sketches</h3>
+            <p>We prepare detailed digital sketches showing bed contours, stonework, gravel paths, and plant placement so revisions happen on screen first.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">3</div>
+            <h3>Materials and installation</h3>
+            <p>After you approve the sketch and finalize flagstone, gravel, and plantings, our team handles the complete installation cleanly.</p>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:500;color:var(--pine);margin:0 0 20px;">Example client sketches &amp; transformations</h3>
+        <div class="sketch-gallery" id="process-gallery"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MATERIALS -->
+    <section class="tab-panel" id="panel-materials" role="tabpanel">
+      <div class="wrap">
+        <div class="panel-head">
+          <div>
+            <h2>Materials</h2>
+            <p>Frequently used stone and aggregate materials to help you compare textures and finishes during planning.</p>
+          </div>
+        </div>
+        <div class="materials-grid" id="materials-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CONTACT -->
+    <section class="tab-panel" id="panel-contact" role="tabpanel">
+      <div class="wrap">
+        <div class="panel-head">
+          <div>
+            <h2>Contact</h2>
+            <p>Your initial consultation is an easy call or email away. We respond directly to every residential and commercial inquiry.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-details">
+            <dl>
+              <dt>Owner</dt>
+              <dd id="contact-owner"></dd>
+              <dt>Phone</dt>
+              <dd><a id="contact-phone" href="tel:+19034722707">(903) 472-2707</a></dd>
+              <dt>Email</dt>
+              <dd><a id="contact-email" href="mailto:jdklanscapedesigns@gmail.com">jdklanscapedesigns@gmail.com</a></dd>
+              <dt>Address</dt>
+              <dd id="contact-address"></dd>
+            </dl>
+          </div>
+
+          <form class="contact-form" id="inquiry-form">
+            <div class="field">
+              <label for="c-name">Your name</label>
+              <input id="c-name" type="text" required placeholder="Full name">
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone or email</label>
+              <input id="c-phone" type="text" required placeholder="(903) 555-0192 or email">
+            </div>
+            <div class="field">
+              <label for="c-type">Project type</label>
+              <select id="c-type">
+                <option>Residential landscape design &amp; build</option>
+                <option>Commercial property landscaping</option>
+                <option>Flagstone / gravel hardscape</option>
+                <option>Digital landscape sketch consultation</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-notes">Project notes</label>
+              <textarea id="c-notes" placeholder="Share your location, yard size, or timeline"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send consultation request</button>
+            <div class="toast" id="form-toast" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div id="footer-copy"></div>
+      <div>
+        <button type="button" id="open-studio-footer" class="text-link">Open Owner Studio</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UPGRADED OWNER STUDIO MODAL -->
+  <div class="studio-overlay" id="studio-overlay" role="dialog" aria-modal="true" aria-labelledby="studio-title">
+    <div class="studio-modal">
+      <div class="studio-topbar">
+        <div>
+          <h2 id="studio-title" style="display:inline;">Owner Studio</h2>
+          <span>Edit your website in seconds — zero coding needed</span>
+        </div>
+        <button type="button" class="studio-close" id="close-studio">Done</button>
+      </div>
+
+      <div class="studio-tabs" role="tablist" aria-label="Owner Studio sections">
+        <button type="button" class="studio-tab active" data-st="projects">Projects &amp; Sketches</button>
+        <button type="button" class="studio-tab" data-st="materials">Materials</button>
+        <button type="button" class="studio-tab" data-st="info">Business Info &amp; Banner</button>
+        <button type="button" class="studio-tab" data-st="publish">Export / Backup</button>
+      </div>
+
+      <div class="studio-body">
+        <!-- Studio Pane 1: Projects -->
+        <div class="studio-pane active" id="st-projects">
+          <div class="studio-split">
+            <div class="studio-form-box">
+              <h3 id="proj-form-heading">Add new project</h3>
+              <input type="hidden" id="p-edit-id">
+              <div class="field">
+                <label for="p-title">Title</label>
+                <input id="p-title" type="text" placeholder="e.g. Marshall Front Flagstone Walkway">
+              </div>
+              <div class="field">
+                <label for="p-cat">Category</label>
+                <select id="p-cat">
+                  <option value="Portfolio">Portfolio (Completed Work)</option>
+                  <option value="Digital Sketch">Digital Sketch</option>
+                  <option value="Before & After">Before &amp; After</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-file">Photo (click to pick from phone or computer)</label>
+                <div class="dropzone" id="p-dropzone">Choose image file (JPG, PNG, WebP)</div>
+                <input id="p-file" type="file" accept="image/*" style="display:none;">
+                <img id="p-preview" class="preview-thumb" alt="Selected project preview">
+              </div>
+              <div class="field">
+                <label for="p-desc">Description</label>
+                <textarea id="p-desc" style="min-height:76px;" placeholder="Materials used, property type, or design notes"></textarea>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-primary btn-sm" id="save-project">Save project</button>
+                <button type="button" class="btn-secondary btn-sm" id="cancel-edit-proj" style="display:none;">Cancel edit</button>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--pine);margin:0 0 12px;">Live projects (<span id="proj-count">0</span>)</h3>
+              <div class="studio-card-list" id="studio-project-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Pane 2: Materials -->
+        <div class="studio-pane" id="st-materials">
+          <div class="studio-split">
+            <div class="studio-form-box">
+              <h3>Add new material</h3>
+              <div class="field">
+                <label for="m-name">Material name</label>
+                <input id="m-name" type="text" placeholder="e.g. Texas River Rock">
+              </div>
+              <div class="field">
+                <label for="m-file">Material photo (optional)</label>
+                <input id="m-file" type="file" accept="image/*">
+              </div>
+              <div class="field">
+                <label for="m-desc">Description</label>
+                <textarea id="m-desc" style="min-height:76px;" placeholder="Best use cases (walkways, drainage beds, borders)"></textarea>
+              </div>
+              <button type="button" class="btn-primary btn-sm" id="add-material">Add material</button>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--pine);margin:0 0 12px;">Current materials</h3>
+              <div class="studio-card-list" id="studio-material-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Pane 3: Business Info & Banner -->
+        <div class="studio-pane" id="st-info">
+          <div class="studio-split">
+            <div class="studio-form-box">
+              <h3>Headline &amp; seasonal banner</h3>
+              <div class="field">
+                <label for="s-notice">Top seasonal banner (blank to hide)</label>
+                <input id="s-notice" type="text">
+              </div>
+              <div class="field">
+                <label for="s-headline">Home headline</label>
+                <input id="s-headline" type="text">
+              </div>
+              <div class="field">
+                <label for="s-lead">Home intro paragraph</label>
+                <textarea id="s-lead" style="min-height:85px;"></textarea>
+              </div>
+            </div>
+            <div class="studio-form-box">
+              <h3>Contact details</h3>
+              <div class="field">
+                <label for="s-business">Business name</label>
+                <input id="s-business" type="text">
+              </div>
+              <div class="field">
+                <label for="s-owner">Owner name</label>
+                <input id="s-owner" type="text">
+              </div>
+              <div class="field">
+                <label for="s-phone">Phone</label>
+                <input id="s-phone" type="text">
+              </div>
+              <div class="field">
+                <label for="s-email">Email</label>
+                <input id="s-email" type="email">
+              </div>
+              <div class="field">
+                <label for="s-address">Address</label>
+                <input id="s-address" type="text">
+              </div>
+              <button type="button" class="btn-primary btn-sm" id="save-info">Save business details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Pane 4: Export / Import -->
+        <div class="studio-pane" id="st-publish">
+          <div class="studio-form-box" style="max-width:600px;">
+            <h3>Save, backup, or restore your website content</h3>
+            <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">
+              All edits preview live in your browser immediately. In your delivered site, clicking Save publishes directly to your custom domain with $0 monthly hosting.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+              <button type="button" class="btn-primary btn-sm" id="export-json">Download site-data.json</button>
+              <label class="btn-secondary btn-sm" style="cursor:pointer;">
+                Import site-data.json
+                <input id="import-json" type="file" accept="application/json" style="display:none;">
+              </label>
+              <button type="button" class="btn-danger" id="reset-demo">Reset to defaults</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="studio-toast" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_DATA = {
+      businessName: "Landscape Creations, L.L.C.",
+      owner: "James Koopman",
+      phone: "(903) 472-2707",
+      email: "jdklanscapedesigns@gmail.com",
+      address: "417 Hays Road, Marshall, Texas 75672",
+      notice: "Now scheduling residential and commercial landscape consultations across Marshall and East Texas.",
+      headline: "Residential and commercial landscaping across Marshall and East Texas.",
+      lead: "Full-service landscape design and installation led by James Koopman. Every project starts with clear digital landscape sketches so you can review the layout, stone work, and planting plan before ground is broken.",
+      projects: [
+        {
+          id: "p1",
+          title: "Residential Frontage & Bed Installation",
+          category: "Portfolio",
+          image: "https://jdklandscapecreations.weebly.com/uploads/2/1/3/7/21379556/3614492.jpg",
+          description: "Full residential planting bed design, edging, and layered evergreens tailored to East Texas soil and climate."
+        },
+        {
+          id: "p2",
+          title: "Landscape Design Sketch — Concept 1",
+          category: "Digital Sketch",
+          image: "https://jdklandscapecreations.weebly.com/uploads/2/1/3/7/21379556/8661630.jpg",
+          description: "Early-stage digital sketch prepared for homeowner review to finalize walkways, shrubs, and focal plantings before installation."
+        },
+        {
+          id: "p3",
+          title: "Landscape Design Sketch — Concept 2",
+          category: "Digital Sketch",
+          image: "https://jdklandscapecreations.weebly.com/uploads/2/1/3/7/21379556/2596554.jpg",
+          description: "Detailed plan view illustrating bed proportions, stonework transitions, and seasonal color accents."
+        },
+        {
+          id: "p4",
+          title: "Property Transformation — Before & After",
+          category: "Before & After",
+          image: "https://jdklandscapecreations.weebly.com/uploads/2/1/3/7/21379556/4070215.jpg",
+          description: "Complete curb-appeal renewal replacing overgrown turf edges with structured beds and hardy regional plantings."
+        },
+        {
+          id: "p5",
+          title: "Landscape Design Sketch — Concept 3",
+          category: "Digital Sketch",
+          image: "https://jdklandscapecreations.weebly.com/uploads/2/1/3/7/21379556/2436814.jpg",
+          description: "Client review document created during initial consultation to compare planting density and hardscape layout."
+        }
+      ],
+      materials: [
+        {
+          id: "m1",
+          name: "Flagstone",
+          image: "https://jdklandscapecreations.weebly.com/uploads/2/1/3/7/21379556/938376.jpg",
+          description: "Natural flat stone suited for walkways, garden patios, stepping paths, and durable edging."
+        },
+        {
+          id: "m2",
+          name: "Gravel & Aggregate",
+          image: "https://jdklandscapecreations.weebly.com/uploads/2/1/3/7/21379556/3694132.jpg",
+          description: "Clean, low-maintenance ground cover ideal for drainage zones, courtyards, and border accents."
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "lc_marshall_site_v2";
+    let state = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return saved && saved.projects ? { ...structuredClone(DEFAULT_DATA), ...saved } : structuredClone(DEFAULT_DATA);
+      } catch { return structuredClone(DEFAULT_DATA); }
+    })();
+
+    let activeFilter = "all";
+    let pendingProjectImg = "";
+
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function showToast(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    // Primary Page Tab Switching
+    const VALID_TABS = ["home", "portfolio", "process", "materials", "contact"];
+    function switchTab(tabName, updateHash = true) {
+      const target = VALID_TABS.includes(tabName) ? tabName : "home";
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        const on = btn.dataset.tab === target;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `panel-${target}`);
+      });
+      if (updateHash && window.location.hash !== `#${target}`) {
+        history.replaceState(null, "", `#${target}`);
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll("[data-go-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.goTab));
+    });
+    window.addEventListener("hashchange", () => {
+      switchTab(window.location.hash.replace("#", ""), false);
+    });
+
+    function render() {
+      // Business info bindings
+      const telHref = "tel:" + state.phone.replace(/[^+\d]/g, "");
+      document.getElementById("brand-title").textContent = state.businessName;
+      document.getElementById("header-phone").textContent = state.phone;
+      document.getElementById("header-phone").href = telHref;
+      document.getElementById("hero-headline").textContent = state.headline;
+      document.getElementById("hero-lead").textContent = state.lead;
+      document.getElementById("home-address").textContent = state.address;
+      document.getElementById("home-phone").textContent = state.phone;
+      document.getElementById("home-phone").href = telHref;
+      document.getElementById("contact-owner").textContent = state.owner;
+      document.getElementById("contact-phone").textContent = state.phone;
+      document.getElementById("contact-phone").href = telHref;
+      document.getElementById("contact-email").textContent = state.email;
+      document.getElementById("contact-email").href = "mailto:" + state.email;
+      document.getElementById("contact-address").textContent = state.address;
+      document.getElementById("footer-copy").textContent = `${state.businessName} — ${state.address}`;
+
+      // Hero image mirrors first project
+      const leadProj = state.projects[0];
+      if (leadProj) {
+        document.getElementById("hero-img").src = leadProj.image;
+        document.getElementById("hero-caption").textContent = `${leadProj.title} — ${leadProj.description}`;
+      }
+
+      // Notice bar
+      const bar = document.getElementById("notice-bar");
+      if (state.notice && state.notice.trim()) {
+        bar.classList.remove("hidden");
+        document.getElementById("notice-text").textContent = state.notice;
+      } else {
+        bar.classList.add("hidden");
+      }
+
+      // Portfolio tab
+      const filtered = activeFilter === "all"
+        ? state.projects
+        : state.projects.filter((p) => p.category === activeFilter);
+      document.getElementById("project-grid").innerHTML = filtered.map((p, idx) => `
+        <article class="project-item ${idx === 0 && activeFilter === "all" ? "featured" : ""}">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy">
+          <div class="project-body">
+            <div class="project-cat">${escapeHtml(p.category)}</div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.description)}</p>
+          </div>
+        </article>
+      `).join("");
+
+      // Process tab sketches
+      const sketches = state.projects.filter((p) => p.category !== "Portfolio");
+      document.getElementById("process-gallery").innerHTML = (sketches.length ? sketches : state.projects.slice(0, 3)).map((p) => `
+        <article class="material-row">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy">
+          <div class="material-info">
+            <div class="project-cat">${escapeHtml(p.category)}</div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.description)}</p>
+          </div>
+        </article>
+      `).join("");
+
+      // Materials tab
+      document.getElementById("materials-grid").innerHTML = state.materials.map((m) => `
+        <article class="material-row">
+          ${m.image ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy">` : ""}
+          <div class="material-info">
+            <h3>${escapeHtml(m.name)}</h3>
+            <p>${escapeHtml(m.description)}</p>
+          </div>
+        </article>
+      `).join("");
+
+      // Sync Owner Studio inputs & lists
+      document.getElementById("s-notice").value = state.notice || "";
+      document.getElementById("s-headline").value = state.headline || "";
+      document.getElementById("s-lead").value = state.lead || "";
+      document.getElementById("s-business").value = state.businessName || "";
+      document.getElementById("s-owner").value = state.owner || "";
+      document.getElementById("s-phone").value = state.phone || "";
+      document.getElementById("s-email").value = state.email || "";
+      document.getElementById("s-address").value = state.address || "";
+      document.getElementById("proj-count").textContent = state.projects.length;
+
+      document.getElementById("studio-project-list").innerHTML = state.projects.map((p, idx) => `
+        <div class="studio-item-card">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}">
+          <div class="studio-item-meta">
+            <strong>${idx === 0 ? "[Featured] " : ""}${escapeHtml(p.title)}</strong>
+            <small>${escapeHtml(p.category)}</small>
+          </div>
+          <div class="studio-item-actions">
+            ${idx > 0 ? `<button type="button" class="btn-secondary btn-sm" data-move-up="${escapeHtml(p.id)}">Up</button>` : ""}
+            <button type="button" class="btn-secondary btn-sm" data-edit-proj="${escapeHtml(p.id)}">Edit</button>
+            <button type="button" class="btn-danger" data-del-proj="${escapeHtml(p.id)}">Delete</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("studio-material-list").innerHTML = state.materials.map((m) => `
+        <div class="studio-item-card">
+          ${m.image ? `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}">` : `<div style="width:88px;height:66px;background:var(--stone-wash);border:1px solid var(--line);"></div>`}
+          <div class="studio-item-meta">
+            <strong>${escapeHtml(m.name)}</strong>
+            <small>${escapeHtml(m.description).slice(0, 65)}</small>
+          </div>
+          <div class="studio-item-actions">
+            <button type="button" class="btn-danger" data-del-mat="${escapeHtml(m.id)}">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Portfolio filters
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    // Studio modal open/close & tabs
+    const overlay = document.getElementById("studio-overlay");
+    const openStudio = () => overlay.classList.add("open");
+    const closeStudio = () => overlay.classList.remove("open");
+    document.getElementById("open-studio-top").addEventListener("click", openStudio);
+    document.getElementById("open-studio-footer").addEventListener("click", openStudio);
+    document.getElementById("close-studio").addEventListener("click", closeStudio);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeStudio(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("open")) closeStudio();
+    });
+
+    document.querySelectorAll(".studio-tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".studio-tab").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".studio-pane").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        document.getElementById(`st-${t.dataset.st}`).classList.add("active");
+      });
+    });
+
+    // Project photo upload & preview
+    const pFile = document.getElementById("p-file");
+    const pPreview = document.getElementById("p-preview");
+    document.getElementById("p-dropzone").addEventListener("click", () => pFile.click());
+    pFile.addEventListener("change", () => {
+      if (!pFile.files || !pFile.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pendingProjectImg = ev.target.result;
+        pPreview.src = pendingProjectImg;
+        pPreview.classList.add("visible");
+      };
+      reader.readAsDataURL(pFile.files[0]);
+    });
+
+    function resetProjectForm() {
+      document.getElementById("p-edit-id").value = "";
+      document.getElementById("proj-form-heading").textContent = "Add new project";
+      document.getElementById("p-title").value = "";
+      document.getElementById("p-cat").value = "Portfolio";
+      document.getElementById("p-desc").value = "";
+      pFile.value = "";
+      pendingProjectImg = "";
+      pPreview.classList.remove("visible");
+      document.getElementById("cancel-edit-proj").style.display = "none";
+    }
+    document.getElementById("cancel-edit-proj").addEventListener("click", resetProjectForm);
+
+    document.getElementById("save-project").addEventListener("click", () => {
+      const editId = document.getElementById("p-edit-id").value;
+      const title = document.getElementById("p-title").value.trim();
+      const category = document.getElementById("p-cat").value;
+      const description = document.getElementById("p-desc").value.trim() || "Custom landscaping project in Marshall, TX.";
+      if (!title) { showToast("studio-toast", "Enter a project title first."); return; }
+
+      if (editId) {
+        const item = state.projects.find((p) => p.id === editId);
+        if (item) {
+          item.title = title;
+          item.category = category;
+          item.description = description;
+          if (pendingProjectImg) item.image = pendingProjectImg;
+        }
+        showToast("studio-toast", "Project updated.");
+      } else {
+        state.projects.unshift({
+          id: "p" + Date.now(),
+          title,
+          category,
+          image: pendingProjectImg || "https://jdklandscapecreations.weebly.com/uploads/2/1/3/7/21379556/5547547.jpg",
+          description
+        });
+        showToast("studio-toast", "Project added to live portfolio.");
+      }
+      persist();
+      render();
+      resetProjectForm();
+    });
+
+    // Studio project actions (Up / Edit / Delete)
+    document.getElementById("studio-project-list").addEventListener("click", (e) => {
+      const delId = e.target.dataset.delProj;
+      const editId = e.target.dataset.editProj;
+      const upId = e.target.dataset.moveUp;
+      if (delId) {
+        state.projects = state.projects.filter((p) => p.id !== delId);
+        persist(); render();
+        showToast("studio-toast", "Project removed.");
+      } else if (upId) {
+        const idx = state.projects.findIndex((p) => p.id === upId);
+        if (idx > 0) {
+          [state.projects[idx - 1], state.projects[idx]] = [state.projects[idx], state.projects[idx - 1]];
+          persist(); render();
+          showToast("studio-toast", "Project moved up.");
+        }
+      } else if (editId) {
+        const item = state.projects.find((p) => p.id === editId);
+        if (!item) return;
+        document.getElementById("p-edit-id").value = item.id;
+        document.getElementById("proj-form-heading").textContent = "Edit project";
+        document.getElementById("p-title").value = item.title;
+        document.getElementById("p-cat").value = item.category;
+        document.getElementById("p-desc").value = item.description;
+        pendingProjectImg = "";
+        pPreview.src = item.image;
+        pPreview.classList.add("visible");
+        document.getElementById("cancel-edit-proj").style.display = "inline-block";
+      }
+    });
+
+    // Add / delete material
+    document.getElementById("add-material").addEventListener("click", () => {
+      const name = document.getElementById("m-name").value.trim();
+      const description = document.getElementById("m-desc").value.trim();
+      const mFile = document.getElementById("m-file");
+      if (!name) { showToast("studio-toast", "Enter a material name first."); return; }
+      const done = (img) => {
+        state.materials.push({ id: "m" + Date.now(), name, description, image: img });
+        persist(); render();
+        document.getElementById("m-name").value = "";
+        document.getElementById("m-desc").value = "";
+        mFile.value = "";
+        showToast("studio-toast", "Material added.");
+      };
+      if (mFile.files && mFile.files[0]) {
+        const r = new FileReader();
+        r.onload = (ev) => done(ev.target.result);
+        r.readAsDataURL(mFile.files[0]);
+      } else {
+        done("");
+      }
+    });
+    document.getElementById("studio-material-list").addEventListener("click", (e) => {
+      const id = e.target.dataset.delMat;
+      if (!id) return;
+      state.materials = state.materials.filter((m) => m.id !== id);
+      persist(); render();
+      showToast("studio-toast", "Material removed.");
+    });
+
+    // Save business info
+    document.getElementById("save-info").addEventListener("click", () => {
+      state.notice = document.getElementById("s-notice").value.trim();
+      state.headline = document.getElementById("s-headline").value.trim() || DEFAULT_DATA.headline;
+      state.lead = document.getElementById("s-lead").value.trim() || DEFAULT_DATA.lead;
+      state.businessName = document.getElementById("s-business").value.trim() || DEFAULT_DATA.businessName;
+      state.owner = document.getElementById("s-owner").value.trim() || DEFAULT_DATA.owner;
+      state.phone = document.getElementById("s-phone").value.trim() || DEFAULT_DATA.phone;
+      state.email = document.getElementById("s-email").value.trim() || DEFAULT_DATA.email;
+      state.address = document.getElementById("s-address").value.trim() || DEFAULT_DATA.address;
+      persist(); render();
+      showToast("studio-toast", "Business details updated live.");
+    });
+
+    // Export / Import / Reset
+    document.getElementById("export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "site-data.json";
+      a.click();
+      showToast("studio-toast", "Downloaded site-data.json.");
+    });
+    document.getElementById("import-json").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed.projects)) throw new Error("Invalid file");
+          state = { ...structuredClone(DEFAULT_DATA), ...parsed };
+          persist(); render();
+          showToast("studio-toast", "Imported site-data.json.");
+        } catch {
+          showToast("studio-toast", "Could not read JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById("reset-demo").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_DATA);
+      persist(); render();
+      showToast("studio-toast", "Restored default content.");
+    });
+
+    // Consultation form
+    document.getElementById("inquiry-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("c-name").value.trim();
+      const contact = document.getElementById("c-phone").value.trim();
+      const type = document.getElementById("c-type").value;
+      const notes = document.getElementById("c-notes").value.trim();
+      const subject = encodeURIComponent(`Consultation Request — ${type}`);
+      const body = encodeURIComponent(`Name: ${name}\nContact: ${contact}\nService: ${type}\n\n${notes}`);
+      window.location.href = `mailto:${state.email}?subject=${subject}&body=${body}`;
+      showToast("form-toast", "Opening your email app to send directly to " + state.businessName + ".");
+    });
+
+    render();
+    switchTab(window.location.hash.replace("#", "") || "home", false);
+  </script>
+</body>
+</html>
