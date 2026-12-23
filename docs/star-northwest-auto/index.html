@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star &amp; Northwest Auto Care — Upper Arlington, Columbus OH</title>
+  <meta name="description" content="Family-owned auto repair in Upper Arlington, Columbus OH for over 30 years. Foreign and domestic maintenance, brakes, diagnostics, electrical, and fleet care by the Parsons family.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #ffffff;
+      --steel: #f3f5f8;
+      --navy: #14213d;
+      --navy-hover: #0d1629;
+      --bar-bg: #14213d;
+      --bar-text: #d6dde8;
+      --btn-bg: #14213d;
+      --btn-bg-hover: #0d1629;
+      --btn-text: #ffffff;
+      --amber: #b86b14;
+      --amber-soft: #fdf5ea;
+      --amber-border: #eed8b8;
+      --amber-text: #6b3d07;
+      --ink: #232a36;
+      --muted: #586272;
+      --line: #dce2ea;
+      --input-bg: #ffffff;
+      --input-border: #c5cfdc;
+      --modal-bg: #ffffff;
+      --danger: #991b1b;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(20, 33, 61, 0.05), 0 4px 14px rgba(20, 33, 61, 0.04);
+      --shadow-modal: 0 24px 64px rgba(13, 22, 41, 0.24), 0 4px 16px rgba(13, 22, 41, 0.08);
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --t-fast: 160ms;
+      --t-med: 240ms;
+    }
+
+    html[data-theme="dark"] {
+      --canvas: #121824;
+      --steel: #1a2333;
+      --navy: #e8eef7;
+      --navy-hover: #ffffff;
+      --bar-bg: #0e141f;
+      --bar-text: #b7c4d6;
+      --btn-bg: #d1862c;
+      --btn-bg-hover: #df953c;
+      --btn-text: #111722;
+      --amber: #e29b43;
+      --amber-soft: #231e16;
+      --amber-border: #46361f;
+      --amber-text: #f1c486;
+      --ink: #d7dfeb;
+      --muted: #93a1b5;
+      --line: #283449;
+      --input-bg: #131b29;
+      --input-border: #324159;
+      --modal-bg: #151d2b;
+      --danger: #f87171;
+      --shadow-sm: 0 2px 6px rgba(5, 8, 15, 0.28), 0 8px 20px rgba(5, 8, 15, 0.2);
+      --shadow-modal: 0 28px 70px rgba(4, 7, 13, 0.6), 0 6px 20px rgba(4, 7, 13, 0.35);
+    }
+
+    /* Circular Radial View Transition for Dark/Light Toggle */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 9999; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--navy); color: #fff; padding: 10px 16px; font-size: 0.9rem;
+    }
+    .skip-link:focus { left: 12px; top: 12px; z-index: 200; }
+
+    /* Top Preview Bar */
+    .preview-strip {
+      background: var(--bar-bg);
+      color: var(--bar-text);
+      font-size: 0.84rem;
+      padding: 9px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .preview-strip strong { color: #ffffff; font-weight: 600; }
+    .preview-strip button {
+      background: #ffffff;
+      color: #14213d;
+      border: 1px solid #ffffff;
+      padding: 6px 14px;
+      border-radius: var(--r-sm);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    .preview-strip button:hover { background: #e8eef7; }
+    .preview-strip button:active { transform: translateY(1px); }
+
+    .wrap { max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 28px; }
+
+    /* Header & Tabs */
+    header.site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--canvas);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      background: none;
+      border: none;
+      padding: 12px 0;
+      cursor: pointer;
+    }
+    nav.primary-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 12px 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--t-fast) var(--ease), border-color var(--t-med) var(--ease);
+    }
+    .nav-tab:hover { color: var(--navy); }
+    .nav-tab.active {
+      color: var(--navy);
+      font-weight: 600;
+      border-bottom-color: var(--amber);
+    }
+    .header-cta { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+    .theme-toggle {
+      width: 38px; height: 38px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--steel); color: var(--navy);
+      border: 1px solid var(--line); border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    .theme-toggle:hover { border-color: var(--amber); }
+    .theme-toggle:active { transform: scale(0.95); }
+    .theme-toggle svg { width: 18px; height: 18px; display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    .phone-link {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--navy);
+      padding: 8px 14px;
+      border: 1px solid var(--navy);
+      border-radius: var(--r-sm);
+      font-size: 0.88rem;
+      white-space: nowrap;
+      transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+    }
+    .phone-link:hover { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); text-decoration: none; }
+
+    /* Live Shop Notice */
+    .notice-bar {
+      background: var(--amber-soft);
+      border-bottom: 1px solid var(--amber-border);
+      padding: 10px 0;
+      font-size: 0.9rem;
+      color: var(--amber-text);
+    }
+    .notice-bar.hidden { display: none; }
+
+    /* Tab Panels */
+    main { flex: 1; }
+    .tab-panel { display: none; padding: 52px 0 76px; }
+    .tab-panel.active {
+      display: block;
+      animation: panelIn var(--t-med) var(--ease) both;
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-block;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      padding: 12px 22px;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--btn-bg);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    .btn-primary:hover { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); text-decoration: none; }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--canvas);
+      color: var(--navy);
+      padding: 12px 20px;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    .btn-secondary:hover { border-color: #adb8c9; background: var(--steel); text-decoration: none; }
+    .btn-secondary:active { transform: translateY(1px); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    .btn-danger {
+      background: transparent; color: var(--danger); border: 1px solid #fecaca;
+      padding: 7px 11px; border-radius: var(--r-sm); font-family: inherit;
+      font-size: 0.82rem; cursor: pointer;
+      transition: background var(--t-fast) var(--ease);
+    }
+    .btn-danger:hover { background: #fef2f2; }
+
+    /* Home Split Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--navy);
+      margin: 0 0 18px;
+      letter-spacing: -0.025em;
+    }
+    .hero-copy p.lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 54ch;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .trust-strip {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .trust-strip strong {
+      display: block; font-family: var(--font-display); font-size: 1.25rem;
+      color: var(--navy); line-height: 1.2; margin-bottom: 3px;
+    }
+    .trust-strip span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Right Shop Board */
+    .shop-board {
+      background: var(--steel);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .shop-board h2 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0 0 16px;
+    }
+    .info-rows { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .info-row {
+      display: flex; justify-content: space-between; gap: 12px;
+      font-size: 0.92rem; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row span { color: var(--muted); }
+    .info-row strong { color: var(--navy); text-align: right; font-weight: 600; }
+
+    .specials-box {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--r-sm);
+      padding: 16px 18px;
+    }
+    .specials-box h3 {
+      font-family: var(--font-display); font-size: 1rem; color: var(--navy); margin: 0 0 10px;
+    }
+    .special-item { padding: 8px 0; border-top: 1px solid var(--line); }
+    .special-item:first-of-type { border-top: none; padding-top: 0; }
+    .special-item strong { display: block; font-size: 0.92rem; color: var(--ink); }
+    .special-item p { margin: 2px 0 0; font-size: 0.86rem; color: var(--muted); }
+
+    .home-links {
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .home-links h2 {
+      font-family: var(--font-display); font-size: 1.18rem; color: var(--navy); margin: 0 0 8px;
+    }
+    .home-links p { margin: 0 0 12px; font-size: 0.92rem; color: var(--muted); }
+    .text-link {
+      background: none; border: none; padding: 0; font-family: inherit;
+      font-size: 0.9rem; font-weight: 600; color: var(--amber); cursor: pointer;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+
+    /* Tab Section Head */
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 24px; margin-bottom: 32px; padding-bottom: 22px;
+      border-bottom: 1px solid var(--line); flex-wrap: wrap;
+    }
+    .panel-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.4rem);
+      font-weight: 700; color: var(--navy); margin: 0 0 6px; letter-spacing: -0.02em;
+    }
+    .panel-head p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+    /* Filters */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: transparent; border: 1px solid var(--line); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-family: inherit;
+      font-size: 0.86rem; font-weight: 500; cursor: pointer;
+      transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    }
+    .filter-btn:hover { border-color: var(--navy); }
+    .filter-btn.active { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--t-fast) var(--ease);
+    }
+    .service-card:hover { border-color: #b7c4d6; }
+    .service-cat { font-size: 0.8rem; font-weight: 600; color: var(--amber); margin-bottom: 6px; }
+    .service-card h3 {
+      font-family: var(--font-display); font-size: 1.18rem; color: var(--navy); margin: 0 0 8px;
+    }
+    .service-card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    /* Fleet Tab */
+    .fleet-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 36px;
+    }
+    .fleet-box {
+      background: var(--steel); border: 1px solid var(--line);
+      border-radius: var(--r-md); padding: 24px;
+    }
+    .fleet-box h3 {
+      font-family: var(--font-display); font-size: 1.15rem; color: var(--navy); margin: 0 0 8px;
+    }
+    .fleet-box p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    /* Reviews Tab */
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px;
+    }
+    .review-card {
+      background: var(--steel); border: 1px solid var(--line);
+      border-radius: var(--r-md); padding: 24px;
+    }
+    .review-card blockquote {
+      margin: 0 0 14px; font-size: 0.96rem; color: var(--ink); line-height: 1.6;
+    }
+    .review-card cite {
+      font-style: normal; font-size: 0.85rem; font-weight: 600; color: var(--navy);
+    }
+    .review-card small { display: block; color: var(--muted); font-size: 0.82rem; }
+
+    /* Contact / Hours Tab */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start;
+    }
+    .hours-table {
+      width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.93rem;
+    }
+    .hours-table td { padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .hours-table td:last-child { text-align: right; font-family: var(--font-mono); color: var(--navy); }
+    .contact-form {
+      background: var(--steel); border: 1px solid var(--line);
+      border-radius: var(--r-md); padding: 26px;
+    }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 13px; border: 1px solid var(--input-border);
+      border-radius: var(--r-sm); background: var(--input-bg); color: var(--ink);
+      font-family: inherit; font-size: 0.94rem;
+      transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--amber); box-shadow: 0 0 0 3px rgba(209, 134, 44, 0.16); outline: none;
+    }
+    .field textarea { min-height: 92px; resize: vertical; }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 36px; font-size: 0.88rem; color: var(--muted);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+
+    /* Smooth Fixed-Height Owner Studio Modal */
+    .studio-overlay {
+      position: fixed; inset: 0; background: rgba(13, 22, 41, 0.46);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; z-index: 300;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity var(--t-med) var(--ease), visibility var(--t-med) var(--ease);
+    }
+    .studio-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .studio-modal {
+      width: 100%; max-width: 940px; height: min(670px, 86vh);
+      background: var(--modal-bg); border: 1px solid var(--line);
+      border-radius: var(--r-lg); box-shadow: var(--shadow-modal);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: translateY(10px) scale(0.985);
+      transition: transform var(--t-med) var(--ease);
+    }
+    .studio-overlay.open .studio-modal { transform: translateY(0) scale(1); }
+    .studio-topbar {
+      background: var(--bar-bg); color: #ffffff;
+      padding: 18px 24px; flex-shrink: 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .studio-topbar h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 0; }
+    .studio-topbar span { font-size: 0.84rem; color: #c5d0e0; margin-left: 10px; }
+    .studio-close {
+      background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 14px; border-radius: var(--r-sm); cursor: pointer; font-family: inherit; font-size: 0.85rem;
+      transition: background var(--t-fast) var(--ease);
+    }
+    .studio-close:hover { background: rgba(255,255,255,0.2); }
+    .studio-tabs {
+      display: flex; border-bottom: 1px solid var(--line); background: var(--steel);
+      padding: 0 20px; gap: 6px; flex-wrap: wrap; flex-shrink: 0;
+    }
+    .studio-tab {
+      background: none; border: none; border-bottom: 2px solid transparent;
+      padding: 13px 16px; font-family: inherit; font-size: 0.88rem; font-weight: 500;
+      color: var(--muted); cursor: pointer;
+      transition: color var(--t-fast) var(--ease), border-color var(--t-med) var(--ease);
+    }
+    .studio-tab:hover { color: var(--navy); }
+    .studio-tab.active { color: var(--navy); font-weight: 600; border-bottom-color: var(--amber); }
+    .studio-body { padding: 24px; overflow-y: auto; flex: 1; }
+    .studio-pane { display: none; }
+    .studio-pane.active { display: block; animation: panelIn var(--t-fast) var(--ease) both; }
+    .studio-split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; align-items: start; }
+    .studio-box {
+      background: var(--steel); border: 1px solid var(--line);
+      border-radius: var(--r-md); padding: 20px;
+    }
+    .studio-box h3 { font-family: var(--font-display); font-size: 1.1rem; color: var(--navy); margin: 0 0 14px; }
+    .studio-list { display: flex; flex-direction: column; gap: 10px; }
+    .studio-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; background: var(--canvas);
+    }
+    .studio-card strong { display: block; font-size: 0.92rem; color: var(--navy); }
+    .studio-card small { color: var(--muted); font-size: 0.82rem; }
+    .toast {
+      margin-top: 12px; padding: 10px 14px; background: var(--steel);
+      border-left: 3px solid var(--amber); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      font-size: 0.86rem; color: var(--navy); display: none;
+    }
+    .toast.show { display: block; animation: panelIn var(--t-fast) var(--ease) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .contact-grid, .fleet-grid, .home-links, .studio-split { grid-template-columns: 1fr; gap: 24px; }
+      .trust-strip { grid-template-columns: 1fr; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="preview-strip">
+    <span><strong>Preview concept</strong> for Star &amp; Northwest Auto Care (Columbus, OH) — includes Owner Studio to update hours, specials, and services yourself.</span>
+    <button type="button" id="open-studio-top">Open Owner Studio</button>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <button type="button" class="brand" data-go-tab="home" id="brand-title">Star &amp; Northwest Auto Care</button>
+      <nav class="primary-tabs" role="tablist" aria-label="Site sections">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="home">Home</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="services">Services</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="fleet">Fleet Care</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="reviews">Reviews</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="contact">Hours &amp; Location</button>
+      </nav>
+      <div class="header-cta">
+        <a class="phone-link" id="header-phone" href="tel:+16144882966">(614) 488-2966</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice-bar" id="notice-bar">
+    <div class="wrap" id="notice-text"></div>
+  </div>
+
+  <main id="main-content">
+    <!-- TAB 1: HOME -->
+    <section class="tab-panel active" id="panel-home" role="tabpanel">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-headline"></h1>
+            <p class="lead" id="hero-lead"></p>
+            <div class="hero-actions">
+              <a class="btn-primary" id="hero-call" href="tel:+16144882966">Call (614) 488-2966</a>
+              <button type="button" class="btn-secondary" data-go-tab="contact">Request drop-off</button>
+            </div>
+            <div class="trust-strip">
+              <div>
+                <strong>30+ Years</strong>
+                <span>Parsons family owned &amp; operated</span>
+              </div>
+              <div>
+                <strong>4.7 / 5 · A+ BBB</strong>
+                <span>~190 Google reviews &amp; A+ BBB rating</span>
+              </div>
+              <div>
+                <strong>All Makes</strong>
+                <span>Foreign, domestic &amp; commercial fleets</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="shop-board" aria-label="Shop hours and current specials">
+            <h2>Shop Information</h2>
+            <div class="info-rows">
+              <div class="info-row"><span>Address</span><strong id="board-address">1900 Northwest Blvd, Columbus, OH</strong></div>
+              <div class="info-row"><span>Hours</span><strong id="board-hours">Mon–Fri, 8:00 AM – 5:00 PM</strong></div>
+              <div class="info-row"><span>Weekends</span><strong>Closed Sat &amp; Sun</strong></div>
+              <div class="info-row"><span>Phone</span><strong><a id="board-phone" href="tel:+16144882966">(614) 488-2966</a></strong></div>
+            </div>
+            <div class="specials-box">
+              <h3>Current Shop Specials</h3>
+              <div id="specials-list"></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="home-links">
+          <div>
+            <h2>Full Mechanical Repair</h2>
+            <p>From routine oil changes and brake work to engine diagnostics, electrical troubleshooting, and pre-purchase inspections.</p>
+            <button type="button" class="text-link" data-go-tab="services">View all services</button>
+          </div>
+          <div>
+            <h2>Commercial Fleet Care</h2>
+            <p>Dependable preventive maintenance and fast turnaround for local Columbus work vans, trucks, and business vehicles.</p>
+            <button type="button" class="text-link" data-go-tab="fleet">Explore fleet care</button>
+          </div>
+          <div>
+            <h2>Upper Arlington Directions</h2>
+            <p>Conveniently located at the corner of North Star Rd and Northwest Blvd. Call ahead for early-morning drop-off.</p>
+            <button type="button" class="text-link" data-go-tab="contact">See hours &amp; map</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SERVICES -->
+    <section class="tab-panel" id="panel-services" role="tabpanel">
+      <div class="wrap">
+        <div class="panel-head">
+          <div>
+            <h2>Automotive Services</h2>
+            <p>Straightforward diagnostics and honest recommendations for foreign and domestic vehicles—no unnecessary upsells.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter services">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="Maintenance">Maintenance</button>
+            <button type="button" class="filter-btn" data-filter="Brakes & Chassis">Brakes &amp; Chassis</button>
+            <button type="button" class="filter-btn" data-filter="Engine & Electrical">Engine &amp; Electrical</button>
+          </div>
+        </div>
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FLEET CARE -->
+    <section class="tab-panel" id="panel-fleet" role="tabpanel">
+      <div class="wrap">
+        <div class="panel-head">
+          <div>
+            <h2>Commercial Fleet Maintenance</h2>
+            <p>Keep your local Columbus service vans and company vehicles on the road with predictable preventive schedules and direct mechanic communication.</p>
+          </div>
+          <button type="button" class="btn-primary" data-go-tab="contact">Inquire about fleet service</button>
+        </div>
+        <div class="fleet-grid">
+          <div class="fleet-box">
+            <h3>Priority scheduling</h3>
+            <p>We understand downtime costs your business money. Fleet accounts receive coordinated drop-off windows and prompt turnaround.</p>
+          </div>
+          <div class="fleet-box">
+            <h3>Preventive maintenance</h3>
+            <p>Consistent oil intervals, brake inspections, tire rotations, and safety checks to catch wear before a roadside breakdown.</p>
+          </div>
+          <div class="fleet-box">
+            <h3>Clear, honest estimates</h3>
+            <p>Direct approval before any work begins, with itemized invoices for easy fleet record keeping and tax documentation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: REVIEWS -->
+    <section class="tab-panel" id="panel-reviews" role="tabpanel">
+      <div class="wrap">
+        <div class="panel-head">
+          <div>
+            <h2>What Upper Arlington Drivers Say</h2>
+            <p>Built on word-of-mouth trust across three decades in Columbus—rated 4.7 out of 5 across nearly 200 local reviews.</p>
+          </div>
+        </div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: HOURS & LOCATION -->
+    <section class="tab-panel" id="panel-contact" role="tabpanel">
+      <div class="wrap">
+        <div class="panel-head">
+          <div>
+            <h2>Hours &amp; Location</h2>
+            <p>Located at the intersection of North Star Rd and Northwest Blvd in Upper Arlington. Calling ahead is recommended as our bays fill quickly.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <h3 style="font-family:var(--font-display);color:var(--navy);margin:0 0 8px;">Shop Hours</h3>
+            <table class="hours-table">
+              <tr><td>Monday – Friday</td><td id="table-hours">8:00 AM – 5:00 PM</td></tr>
+              <tr><td>Saturday</td><td>Closed</td></tr>
+              <tr><td>Sunday</td><td>Closed</td></tr>
+            </table>
+            <p style="margin:0 0 8px;"><strong>Address:</strong> <span id="contact-address">1900 Northwest Blvd, Columbus, OH 43212</span></p>
+            <p style="margin:0 0 8px;"><strong>Phone:</strong> <a id="contact-phone" href="tel:+16144882966">(614) 488-2966</a></p>
+            <p style="margin:0 0 20px;"><strong>Email:</strong> <a id="contact-email" href="mailto:info@starnorthwestauto.com">info@starnorthwestauto.com</a></p>
+            <a class="btn-secondary" href="https://maps.google.com/?q=1900+Northwest+Blvd,+Columbus,+OH+43212" target="_blank" rel="noopener">Open in Google Maps</a>
+          </div>
+
+          <form class="contact-form" id="dropoff-form">
+            <h3 style="font-family:var(--font-display);color:var(--navy);margin:0 0 14px;">Request an Appointment or Drop-Off</h3>
+            <div class="field">
+              <label for="c-name">Your name</label>
+              <input id="c-name" type="text" required placeholder="Full name">
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone number</label>
+              <input id="c-phone" type="tel" required placeholder="(614) 555-0142">
+            </div>
+            <div class="field">
+              <label for="c-car">Vehicle (Year, Make, Model)</label>
+              <input id="c-car" type="text" required placeholder="e.g. 2019 Honda CR-V">
+            </div>
+            <div class="field">
+              <label for="c-notes">What does your vehicle need?</label>
+              <textarea id="c-notes" placeholder="Oil change, brake noise, check engine light, preferred drop-off day"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send appointment request</button>
+            <div class="toast" id="form-toast" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div id="footer-copy">Star &amp; Northwest Auto Care — 1900 Northwest Blvd, Columbus, OH 43212</div>
+      <div><button type="button" id="open-studio-footer" class="text-link">Open Owner Studio</button></div>
+    </div>
+  </footer>
+
+  <!-- SMOOTH OWNER STUDIO MODAL -->
+  <div class="studio-overlay" id="studio-overlay" role="dialog" aria-modal="true" aria-labelledby="studio-title">
+    <div class="studio-modal">
+      <div class="studio-topbar">
+        <div>
+          <h2 id="studio-title" style="display:inline;">Owner Studio</h2>
+          <span>Update shop hours, specials, and services anytime — no coding needed</span>
+        </div>
+        <button type="button" class="studio-close" id="close-studio">Done</button>
+      </div>
+
+      <div class="studio-tabs" role="tablist" aria-label="Owner Studio sections">
+        <button type="button" class="studio-tab active" data-st="specials">Specials &amp; Banner</button>
+        <button type="button" class="studio-tab" data-st="services">Services</button>
+        <button type="button" class="studio-tab" data-st="info">Shop Hours &amp; Info</button>
+        <button type="button" class="studio-tab" data-st="publish">Export / Backup</button>
+      </div>
+
+      <div class="studio-body">
+        <!-- Pane 1: Specials & Banner -->
+        <div class="studio-pane active" id="st-specials">
+          <div class="studio-split">
+            <div class="studio-box">
+              <h3>Top shop notice (holiday hours, alerts)</h3>
+              <div class="field">
+                <label for="s-notice">Banner text (leave blank to hide)</label>
+                <input id="s-notice" type="text">
+              </div>
+              <button type="button" class="btn-primary btn-sm" id="save-notice">Update banner</button>
+
+              <h3 style="margin-top:22px;">Add a seasonal special</h3>
+              <div class="field">
+                <label for="sp-title">Special title</label>
+                <input id="sp-title" type="text" placeholder="e.g. Winter Battery &amp; Brake Safety Check">
+              </div>
+              <div class="field">
+                <label for="sp-desc">Details</label>
+                <input id="sp-desc" type="text" placeholder="Call (614) 488-2966 to schedule this week">
+              </div>
+              <button type="button" class="btn-secondary btn-sm" id="add-special">Add special</button>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:1.15rem;color:var(--navy);margin:0 0 12px;">Active specials</h3>
+              <div class="studio-list" id="studio-specials-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 2: Services -->
+        <div class="studio-pane" id="st-services">
+          <div class="studio-split">
+            <div class="studio-box">
+              <h3>Add a service</h3>
+              <div class="field">
+                <label for="sv-name">Service name</label>
+                <input id="sv-name" type="text" placeholder="e.g. A/C Recharge &amp; Leak Check">
+              </div>
+              <div class="field">
+                <label for="sv-cat">Category</label>
+                <select id="sv-cat">
+                  <option value="Maintenance">Maintenance</option>
+                  <option value="Brakes & Chassis">Brakes &amp; Chassis</option>
+                  <option value="Engine & Electrical">Engine &amp; Electrical</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sv-desc">Short description</label>
+                <textarea id="sv-desc" style="min-height:72px;" placeholder="Brief summary of what is included"></textarea>
+              </div>
+              <button type="button" class="btn-primary btn-sm" id="add-service">Add service</button>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:1.15rem;color:var(--navy);margin:0 0 12px;">Current services (<span id="svc-count">0</span>)</h3>
+              <div class="studio-list" id="studio-services-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 3: Hours & Info -->
+        <div class="studio-pane" id="st-info">
+          <div class="studio-split">
+            <div class="studio-box">
+              <h3>Home copy</h3>
+              <div class="field">
+                <label for="i-headline">Headline</label>
+                <input id="i-headline" type="text">
+              </div>
+              <div class="field">
+                <label for="i-lead">Intro paragraph</label>
+                <textarea id="i-lead" style="min-height:92px;"></textarea>
+              </div>
+            </div>
+            <div class="studio-box">
+              <h3>Shop details &amp; hours</h3>
+              <div class="field">
+                <label for="i-hours">Weekday hours</label>
+                <input id="i-hours" type="text">
+              </div>
+              <div class="field">
+                <label for="i-phone">Phone</label>
+                <input id="i-phone" type="text">
+              </div>
+              <div class="field">
+                <label for="i-email">Email</label>
+                <input id="i-email" type="email">
+              </div>
+              <div class="field">
+                <label for="i-address">Address</label>
+                <input id="i-address" type="text">
+              </div>
+              <button type="button" class="btn-primary btn-sm" id="save-info">Save shop details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 4: Export / Backup -->
+        <div class="studio-pane" id="st-publish">
+          <div class="studio-box" style="max-width:600px;">
+            <h3>Save or restore shop data</h3>
+            <p style="font-size:0.9rem;color:var(--muted);margin-top:0;">
+              Every edit updates the live preview immediately. Once handed over on your domain, your site runs with $0/month hosting and you control all updates yourself.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+              <button type="button" class="btn-primary btn-sm" id="export-json">Download shop-data.json</button>
+              <label class="btn-secondary btn-sm" style="cursor:pointer;">
+                Import shop-data.json
+                <input id="import-json" type="file" accept="application/json" style="display:none;">
+              </label>
+              <button type="button" class="btn-danger" id="reset-demo">Reset defaults</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="studio-toast" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_DATA = {
+      businessName: "Star & Northwest Auto Care",
+      phone: "(614) 488-2966",
+      email: "info@starnorthwestauto.com",
+      address: "1900 Northwest Blvd, Columbus, OH 43212",
+      hours: "8:00 AM – 5:00 PM",
+      notice: "Open Monday–Friday, 8:00 AM – 5:00 PM in Upper Arlington. Call (614) 488-2966 to schedule morning drop-off.",
+      headline: "Honest, dependable auto repair in Upper Arlington for over 30 years.",
+      lead: "Family-owned and operated by the Parsons family at North Star and Northwest Blvd. We service all foreign and domestic makes with clear estimates, prompt turnaround, and zero pressure for repairs you do not need.",
+      specials: [
+        { id: "sp1", title: "Pre-Purchase Used Vehicle Inspection", desc: "Buying a used car in Columbus? Have our mechanics inspect brakes, suspension, and engine codes first." },
+        { id: "sp2", title: "Winter Brake, Battery & Tire Check", desc: "Stay safe in Ohio winter weather. Call ahead for same-day drop-off availability." }
+      ],
+      services: [
+        { id: "sv1", name: "Factory Maintenance & Oil Changes", category: "Maintenance", desc: "Routine oil and filter service, fluid checks, belts, hoses, and scheduled tune-ups to keep your warranty and engine healthy." },
+        { id: "sv2", name: "Brakes & Custom Brake Lines", category: "Brakes & Chassis", desc: "Complete pad and rotor replacement, caliper service, fluid flushes, and custom corrosion-resistant brake lines." },
+        { id: "sv3", name: "Engine Diagnostics & Repair", category: "Engine & Electrical", desc: "Accurate check-engine light troubleshooting, fuel injection service, and mechanical engine repairs for all makes." },
+        { id: "sv4", name: "Suspension, Steering & CV Joints", category: "Brakes & Chassis", desc: "Struts, shocks, control arms, tie rods, wheel bearings, and CV axle replacements for a smooth, safe ride." },
+        { id: "sv5", name: "Electrical Systems & Starting/Charging", category: "Engine & Electrical", desc: "Alternators, starters, batteries, wiring faults, and sensor diagnostics." },
+        { id: "sv6", name: "Timing Belts, Exhaust & Tires", category: "Maintenance", desc: "Preventive timing belt replacements, muffler and exhaust repairs, tire mounting, balancing, and rotations." },
+        { id: "sv7", name: "Used Vehicle Pre-Purchase Inspections", category: "Maintenance", desc: "Thorough bumper-to-bumper mechanical inspection before you commit to buying a pre-owned car or truck." }
+      ],
+      reviews: [
+        { quote: "Star & Northwest Auto Care is the place our family trusts with our vehicles. The owners on down to the technicians are honest and hardworking. We love doing business here now and for the last nearly 20 years.", author: "Aubrey", source: "Long-time Upper Arlington customer" },
+        { quote: "I've got an old buddy who is a mechanic and I'll text him prices whenever Star Northwest does anything and every time he's said their prices are fair.", author: "Columbus Driver", source: "Local community review" },
+        { quote: "They've pointed out items that they could fix, but were essentially cosmetic, so that I could decide whether or not to have the work done.", author: "Upper Arlington Customer", source: "Car Talk Mechanics Files" }
+      ]
+    };
+
+    const STORAGE_KEY = "star_nw_auto_v1";
+    let state = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return saved && saved.services ? { ...structuredClone(DEFAULT_DATA), ...saved } : structuredClone(DEFAULT_DATA);
+      } catch { return structuredClone(DEFAULT_DATA); }
+    })();
+
+    let activeFilter = "all";
+
+    function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+    function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function showToast(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    const VALID_TABS = ["home", "services", "fleet", "reviews", "contact"];
+    function switchTab(tabName, updateHash = true) {
+      const target = VALID_TABS.includes(tabName) ? tabName : "home";
+      document.querySelectorAll(".nav-tab").forEach((b) => {
+        const on = b.dataset.tab === target;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === `panel-${target}`);
+      });
+      if (updateHash && window.location.hash !== `#${target}`) history.replaceState(null, "", `#${target}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll("[data-go-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.goTab)));
+    window.addEventListener("hashchange", () => switchTab(window.location.hash.replace("#", ""), false));
+
+    function render() {
+      const tel = "tel:" + state.phone.replace(/[^+\d]/g, "");
+      document.getElementById("header-phone").textContent = state.phone;
+      document.getElementById("header-phone").href = tel;
+      document.getElementById("hero-call").textContent = "Call " + state.phone;
+      document.getElementById("hero-call").href = tel;
+      document.getElementById("board-phone").textContent = state.phone;
+      document.getElementById("board-phone").href = tel;
+      document.getElementById("contact-phone").textContent = state.phone;
+      document.getElementById("contact-phone").href = tel;
+      document.getElementById("contact-email").textContent = state.email;
+      document.getElementById("contact-email").href = "mailto:" + state.email;
+      document.getElementById("board-address").textContent = state.address;
+      document.getElementById("contact-address").textContent = state.address;
+      document.getElementById("board-hours").textContent = "Mon–Fri, " + state.hours;
+      document.getElementById("table-hours").textContent = state.hours;
+      document.getElementById("hero-headline").textContent = state.headline;
+      document.getElementById("hero-lead").textContent = state.lead;
+      document.getElementById("footer-copy").textContent = `${state.businessName} — ${state.address}`;
+
+      const bar = document.getElementById("notice-bar");
+      if (state.notice && state.notice.trim()) {
+        bar.classList.remove("hidden");
+        document.getElementById("notice-text").textContent = state.notice;
+      } else { bar.classList.add("hidden"); }
+
+      // Specials
+      document.getElementById("specials-list").innerHTML = state.specials.length
+        ? state.specials.map((s) => `<div class="special-item"><strong>${esc(s.title)}</strong><p>${esc(s.desc)}</p></div>`).join("")
+        : `<p style="margin:0;font-size:0.88rem;color:var(--muted);">Call ${esc(state.phone)} for current seasonal maintenance availability.</p>`;
+
+      // Services
+      const filtered = activeFilter === "all" ? state.services : state.services.filter((s) => s.category === activeFilter);
+      document.getElementById("services-grid").innerHTML = filtered.map((s) => `
+        <article class="service-card">
+          <div class="service-cat">${esc(s.category)}</div>
+          <h3>${esc(s.name)}</h3>
+          <p>${esc(s.desc)}</p>
+        </article>
+      `).join("");
+
+      // Reviews
+      document.getElementById("reviews-grid").innerHTML = state.reviews.map((r) => `
+        <article class="review-card">
+          <blockquote>"${esc(r.quote)}"</blockquote>
+          <cite>${esc(r.author)}</cite>
+          <small>${esc(r.source)}</small>
+        </article>
+      `).join("");
+
+      // Owner Studio sync
+      document.getElementById("s-notice").value = state.notice || "";
+      document.getElementById("i-headline").value = state.headline || "";
+      document.getElementById("i-lead").value = state.lead || "";
+      document.getElementById("i-hours").value = state.hours || "";
+      document.getElementById("i-phone").value = state.phone || "";
+      document.getElementById("i-email").value = state.email || "";
+      document.getElementById("i-address").value = state.address || "";
+      document.getElementById("svc-count").textContent = state.services.length;
+
+      document.getElementById("studio-specials-list").innerHTML = state.specials.map((s) => `
+        <div class="studio-card">
+          <div><strong>${esc(s.title)}</strong><small>${esc(s.desc)}</small></div>
+          <button type="button" class="btn-danger" data-del-sp="${esc(s.id)}">Remove</button>
+        </div>
+      `).join("") || `<p style="color:var(--muted);font-size:0.88rem;">No active specials yet.</p>`;
+
+      document.getElementById("studio-services-list").innerHTML = state.services.map((s) => `
+        <div class="studio-card">
+          <div><strong>${esc(s.name)}</strong><small>${esc(s.category)}</small></div>
+          <button type="button" class="btn-danger" data-del-sv="${esc(s.id)}">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeFilter = b.dataset.filter;
+        // Dark Mode with Circular Radial Reveal from Click Point
+    const THEME_KEY = "star_nw_theme_v1";
+    const applyTheme = (mode) => {
+      document.documentElement.setAttribute("data-theme", mode);
+      try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    };
+    const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })();
+    if (savedTheme === "dark") applyTheme("dark");
+
+    document.getElementById("theme-toggle").addEventListener("click", (e) => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reduceMotion) {
+        applyTheme(next);
+        return;
+      }
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX || (rect.left + rect.width / 2);
+      const y = e.clientY || (rect.top + rect.height / 2);
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      const transition = document.startViewTransition(() => applyTheme(next));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+          { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      });
+    });
+
+    render();
+      });
+    });
+
+    const overlay = document.getElementById("studio-overlay");
+    const openStudio = () => overlay.classList.add("open");
+    const closeStudio = () => overlay.classList.remove("open");
+    document.getElementById("open-studio-top").addEventListener("click", openStudio);
+    document.getElementById("open-studio-footer").addEventListener("click", openStudio);
+    document.getElementById("close-studio").addEventListener("click", closeStudio);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeStudio(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("open")) closeStudio(); });
+
+    document.querySelectorAll(".studio-tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".studio-tab").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".studio-pane").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        document.getElementById(`st-${t.dataset.st}`).classList.add("active");
+      });
+    });
+
+    document.getElementById("save-notice").addEventListener("click", () => {
+      state.notice = document.getElementById("s-notice").value.trim();
+      persist(); render(); showToast("studio-toast", "Shop notice updated.");
+    });
+
+    document.getElementById("add-special").addEventListener("click", () => {
+      const title = document.getElementById("sp-title").value.trim();
+      const desc = document.getElementById("sp-desc").value.trim();
+      if (!title) { showToast("studio-toast", "Enter a special title."); return; }
+      state.specials.unshift({ id: "sp" + Date.now(), title, desc });
+      document.getElementById("sp-title").value = "";
+      document.getElementById("sp-desc").value = "";
+      persist(); render(); showToast("studio-toast", "Special added.");
+    });
+    document.getElementById("studio-specials-list").addEventListener("click", (e) => {
+      const id = e.target.dataset.delSp;
+      if (!id) return;
+      state.specials = state.specials.filter((s) => s.id !== id);
+      persist(); render(); showToast("studio-toast", "Special removed.");
+    });
+
+    document.getElementById("add-service").addEventListener("click", () => {
+      const name = document.getElementById("sv-name").value.trim();
+      const category = document.getElementById("sv-cat").value;
+      const desc = document.getElementById("sv-desc").value.trim() || "Professional service for all foreign and domestic makes.";
+      if (!name) { showToast("studio-toast", "Enter a service name."); return; }
+      state.services.unshift({ id: "sv" + Date.now(), name, category, desc });
+      document.getElementById("sv-name").value = "";
+      document.getElementById("sv-desc").value = "";
+      persist(); render(); showToast("studio-toast", "Service added.");
+    });
+    document.getElementById("studio-services-list").addEventListener("click", (e) => {
+      const id = e.target.dataset.delSv;
+      if (!id) return;
+      state.services = state.services.filter((s) => s.id !== id);
+      persist(); render(); showToast("studio-toast", "Service removed.");
+    });
+
+    document.getElementById("save-info").addEventListener("click", () => {
+      state.headline = document.getElementById("i-headline").value.trim() || DEFAULT_DATA.headline;
+      state.lead = document.getElementById("i-lead").value.trim() || DEFAULT_DATA.lead;
+      state.hours = document.getElementById("i-hours").value.trim() || DEFAULT_DATA.hours;
+      state.phone = document.getElementById("i-phone").value.trim() || DEFAULT_DATA.phone;
+      state.email = document.getElementById("i-email").value.trim() || DEFAULT_DATA.email;
+      state.address = document.getElementById("i-address").value.trim() || DEFAULT_DATA.address;
+      persist(); render(); showToast("studio-toast", "Shop details updated.");
+    });
+
+    document.getElementById("export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "shop-data.json";
+      a.click();
+      showToast("studio-toast", "Downloaded shop-data.json.");
+    });
+    document.getElementById("import-json").addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed.services)) throw new Error("Invalid");
+          state = { ...structuredClone(DEFAULT_DATA), ...parsed };
+          persist(); render(); showToast("studio-toast", "Imported shop-data.json.");
+        } catch { showToast("studio-toast", "Could not read JSON file."); }
+      };
+      r.readAsText(f);
+    });
+    document.getElementById("reset-demo").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_DATA);
+      persist(); render(); showToast("studio-toast", "Defaults restored.");
+    });
+
+    document.getElementById("dropoff-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("c-name").value.trim();
+      const phone = document.getElementById("c-phone").value.trim();
+      const car = document.getElementById("c-car").value.trim();
+      const notes = document.getElementById("c-notes").value.trim();
+      const subject = encodeURIComponent(`Drop-Off Request — ${car}`);
+      const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nVehicle: ${car}\n\n${notes}`);
+      window.location.href = `mailto:${state.email}?subject=${subject}&body=${body}`;
+      showToast("form-toast", "Opening your email app to send to " + state.businessName + ".");
+    });
+
+    // Dark Mode with Circular Radial Reveal from Click Point
+    const THEME_KEY = "star_nw_theme_v1";
+    const applyTheme = (mode) => {
+      document.documentElement.setAttribute("data-theme", mode);
+      try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    };
+    const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })();
+    if (savedTheme === "dark") applyTheme("dark");
+
+    document.getElementById("theme-toggle").addEventListener("click", (e) => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reduceMotion) {
+        applyTheme(next);
+        return;
+      }
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX || (rect.left + rect.width / 2);
+      const y = e.clientY || (rect.top + rect.height / 2);
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      const transition = document.startViewTransition(() => applyTheme(next));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+          { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      });
+    });
+
+    render();
+    switchTab(window.location.hash.replace("#", "") || "home", false);
+  </script>
+</body>
+</html>
